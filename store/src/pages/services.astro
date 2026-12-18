@@ -1,0 +1,24 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import products from "../data/products.json";
+
+const services = products.filter((p) => p.type === "service");
+---
+<Layout title="Services | theLLMStore">
+  <h1>Engineering and consulting services</h1>
+  <p>Add the help you need to your cart alongside your LLMs, and we'll quote the full solution.</p>
+
+  <div class="grid">
+    {services.map((item) => <ProductCard item={item} />)}
+  </div>
+</Layout>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 28px;
+  }
+</style>
