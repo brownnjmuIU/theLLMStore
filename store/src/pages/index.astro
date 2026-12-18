@@ -1,7 +1,163 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import products from "../data/products.json";
+
+const featuredLLMs = products.filter((p) => p.type === "llm").slice(0, 3);
+const services = products.filter((p) => p.type === "service");
+
+const categories = [
+  { label: "Closed source LLMs", note: "OpenAI, Anthropic, Google and more", href: "/shop" },
+  { label: "Open weight LLMs", note: "Models you can run on your own servers", href: "/shop" },
+  { label: "Forward deployed engineering", note: "An engineer on your team", href: "/product/fde" },
+  { label: "Knowledge harnesses", note: "Keep an LLM focused on your task", href: "/product/knowledge-harness" },
+];
 ---
 <Layout title="theLLMStore | Find and build with LLMs">
-  <h1>Find the right LLM. Get it built.</h1>
-  <p>Compare every major model, then add the engineering help you need.</p>
+  <ul class="promise">
+    <li>Every major LLM in one place</li>
+    <li>Engineers based in Bloomington, Indiana</li>
+    <li>One quote for your whole solution</li>
+  </ul>
+
+  <section class="hero">
+    <h1>Find the right LLM.<br />Get it built.</h1>
+    <p>Compare closed and open models, add the engineering help you need, and get a quote for the complete solution.</p>
+    <div class="hero-actions">
+      <a href="/shop" class="btn btn-light">Shop LLMs</a>
+      <a href="/services" class="btn btn-outline">Explore services</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Shop by category</h2>
+    <div class="tiles">
+      {categories.map((c) => (
+        <a href={c.href} class="tile">
+          <strong>{c.label}</strong>
+          <span>{c.note}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Popular models</h2>
+      <a href="/shop">See all models</a>
+    </div>
+    <div class="grid">
+      {featuredLLMs.map((item) => <ProductCard item={item} />)}
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Pick your models.</strong> Compare LLMs and add the ones that fit your work.</li>
+      <li><strong>Add services.</strong> Choose engineering, knowledge harness or consulting support.</li>
+      <li><strong>Request a quote.</strong> We reply with a plan and price for building it.</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Engineering and consulting</h2>
+      <a href="/services">See all services</a>
+    </div>
+    <div class="grid">
+      {services.map((item) => <ProductCard item={item} />)}
+    </div>
+  </section>
 </Layout>
+
+<style>
+  section { margin-top: 56px; }
+  h2 { font-size: 26px; letter-spacing: -0.5px; margin: 0 0 20px; }
+
+  .promise {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: -16px 0 0;
+    padding: 0 0 16px;
+    list-style: none;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .hero {
+    margin-top: 32px;
+    padding: 64px 48px;
+    background: var(--brand);
+    color: #fff;
+    border-radius: 6px;
+  }
+  .hero h1 { font-size: 56px; margin-bottom: 16px; }
+  .hero p { font-size: 18px; max-width: 560px; line-height: 1.5; }
+  .hero-actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .btn { padding: 14px 24px; border-radius: 4px; font-weight: 700; }
+  .btn-light { background: #fff; color: var(--brand); border: 2px solid #fff; }
+  .btn-outline { border: 2px solid #fff; color: #fff; }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .tile {
+    display: grid;
+    gap: 6px;
+    padding: 24px;
+    background: var(--soft);
+    border-radius: 6px;
+    border: 1px solid transparent;
+  }
+  .tile:hover { border-color: var(--ink); }
+  .tile strong { font-size: 17px; }
+  .tile span { font-size: 14px; color: var(--muted); }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .section-head a { color: var(--brand); font-weight: 700; font-size: 14px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .how ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .how li {
+    counter-increment: step;
+    padding: 24px;
+    border-top: 4px solid var(--ink);
+    line-height: 1.5;
+  }
+  .how li::before {
+    content: counter(step);
+    display: block;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 700px) {
+    .promise { flex-direction: column; gap: 6px; }
+    .hero { padding: 40px 24px; }
+    .hero h1 { font-size: 36px; }
+    .how ol { grid-template-columns: 1fr; }
+  }
+</style>
