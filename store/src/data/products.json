@@ -1,0 +1,53 @@
+[
+  {
+    "id": "gpt",
+    "type": "llm",
+    "name": "GPT models",
+    "provider": "OpenAI",
+    "source": "Closed source",
+    "summary": "Placeholder: general purpose models for chat, writing and coding.",
+    "apiUrl": "https://platform.openai.com/docs"
+  },
+  {
+    "id": "claude",
+    "type": "llm",
+    "name": "Claude models",
+    "provider": "Anthropic",
+    "source": "Closed source",
+    "summary": "Placeholder: models for analysis, long documents and coding.",
+    "apiUrl": "https://docs.claude.com"
+  },
+  {
+    "id": "llama",
+    "type": "llm",
+    "name": "Llama models",
+    "provider": "Meta",
+    "source": "Open weights",
+    "summary": "Placeholder: open models you can run on your own servers.",
+    "apiUrl": "https://www.llama.com"
+  },
+  {
+    "id": "fde",
+    "type": "service",
+    "name": "Forward deployed engineering",
+    "provider": "theLLMStore",
+    "source": "Service",
+    "summary": "Placeholder: an engineer works with your team to build your AI tool."
+  },
+  {
+    "id": "knowledge-harness",
+    "type": "service",
+    "name": "Knowledge harness",
+    "provider": "theLLMStore",
+    "source": "Service",
+    "summary": "Placeholder: rules that keep an LLM focused on your specialized task."
+  },
+  {
+    "id": "ai-consulting",
+    "type": "service",
+    "name": "AI consulting",
+    "provider": "theLLMStore",
+    "source": "Service",
+    "summary": "Placeholder: help choosing models and planning your AI project."
+  }
+]

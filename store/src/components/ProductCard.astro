@@ -1,0 +1,46 @@
+---
+const { item } = Astro.props;
+---
+<a href={`/product/${item.id}`} class="card">
+  <div class="thumb">{item.provider}</div>
+  <div class="body">
+    <span class="tag">{item.source}</span>
+    <h3>{item.name}</h3>
+    <p class="provider">{item.provider}</p>
+    <p class="summary">{item.summary}</p>
+    <span class="more">View details</span>
+  </div>
+</a>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .card:hover { border-color: var(--ink); }
+  .thumb {
+    height: 140px;
+    display: grid;
+    place-items: center;
+    background: var(--soft);
+    color: var(--muted);
+    font-weight: 800;
+    font-size: 20px;
+  }
+  .body { padding: 16px; }
+  .tag {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--brand);
+  }
+  h3 { margin: 6px 0 2px; font-size: 18px; }
+  .provider { margin: 0; color: var(--muted); font-size: 14px; }
+  .summary { font-size: 14px; line-height: 1.5; margin: 10px 0 14px; }
+  .more { font-weight: 700; font-size: 14px; color: var(--brand); }
+</style>
