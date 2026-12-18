@@ -1,0 +1,111 @@
+---
+const { title = "theLLMStore" } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+      <style is:global>
+      :root {
+        --brand: #1a47ff;
+        --ink: #111418;
+        --muted: #5b6470;
+        --line: #e3e6ea;
+        --soft: #f5f6f8;
+        --max: 1200px;
+        --gutter: max(24px, calc((100% - var(--max)) / 2 + 24px));
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+        color: var(--ink);
+        background: #fff;
+      }
+      a { color: inherit; text-decoration: none; }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 16px var(--gutter);
+      }
+      .logo { font-weight: 800; font-size: 22px; letter-spacing: -0.5px; }
+      .search { flex: 1; }
+      .search input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 2px solid var(--ink);
+        border-radius: 4px;
+        font-size: 15px;
+      }
+      .cart-link {
+        background: var(--brand);
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 4px;
+        font-weight: 600;
+      }
+
+      .site-nav {
+        display: flex;
+        gap: 32px;
+        padding: 12px var(--gutter);
+        background: var(--ink);
+      }
+      .site-nav a { color: #fff; font-weight: 600; font-size: 14px; }
+      .site-nav a:hover { color: #9fb3ff; }
+
+      main {
+        padding: 40px var(--gutter);
+        min-height: 60vh;
+      }
+      h1 { font-size: 44px; line-height: 1.1; letter-spacing: -1px; margin: 0 0 12px; }
+
+      .site-footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 24px var(--gutter);
+        background: var(--soft);
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .site-footer p { margin: 0; }
+
+      @media (max-width: 700px) {
+        .site-header { flex-wrap: wrap; }
+        .search { order: 3; flex-basis: 100%; }
+        .site-nav { overflow-x: auto; gap: 20px; }
+        h1 { font-size: 32px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/" class="logo">theLLMStore</a>
+      <form action="/shop" class="search">
+        <input type="search" name="q" placeholder="Search models and services" />
+      </form>
+      <a href="/cart" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+    </header>
+
+    <nav class="site-nav">
+      <a href="/shop">Shop LLMs</a>
+      <a href="/services">Services</a>
+      <a href="/quote">Request a Quote</a>
+      <a href="/about">About</a>
+    </nav>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p>theLLMStore.com · Bloomington, Indiana</p>
+      <a href="/ppllm-studio.html">Research</a>
+    </footer>
+  </body>
+</html>
