@@ -1,0 +1,112 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Your cart | theLLMStore">
+  <h1>Your cart</h1>
+
+  <div id="cart-items" class="cart-list"></div>
+
+  <p id="cart-empty" class="cart-empty" hidden>
+    Your cart is empty. <a href="/shop">Browse LLMs</a> or <a href="/services">see our services</a>.
+  </p>
+
+  <div id="cart-actions" class="cart-actions" hidden>
+    <p>Add the LLMs and services you're interested in, then request a quote. We'll reply with a plan and price for building your solution.</p>
+    <a href="/quote" class="cart-btn">Request a quote</a>
+  </div>
+</Layout>
+
+<script>
+  import products from "../data/products.json";
+  import { getCart, removeFromCart } from "../scripts/cart.js";
+
+  const list = document.getElementById("cart-items");
+  const empty = document.getElementById("cart-empty");
+  const actions = document.getElementById("cart-actions");
+
+  function render() {
+    const items = getCart()
+      .map((id) => products.find((p) => p.id === id))
+      .filter(Boolean);
+
+    empty.hidden = items.length > 0;
+    actions.hidden = items.length === 0;
+    list.innerHTML = "";
+
+    for (const item of items) {
+      const row = document.createElement("div");
+      row.className = "cart-row";
+      row.innerHTML = `
+        <div class="cart-thumb">${item.provider}</div>
+        <div class="cart-info">
+          <span class="cart-tag">${item.source}</span>
+          <a href="/product/${item.id}" class="cart-name">${item.name}</a>
+          ${item.apiUrl ? `<a href="${item.apiUrl}" target="_blank" rel="noopener" class="cart-api">Get API access</a>` : ""}
+        </div>
+        <button class="cart-remove" data-id="${item.id}">Remove</button>
+      `;
+      list.appendChild(row);
+    }
+  }
+
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest(".cart-remove");
+    if (!button) return;
+    removeFromCart(button.dataset.id);
+    render();
+  });
+
+  render();
+</script>
+
+<style is:global>
+  .cart-list { margin: 28px 0; border-top: 1px solid var(--line); }
+  .cart-row {
+    display: grid;
+    grid-template-columns: 96px 1fr auto;
+    gap: 20px;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .cart-thumb {
+    height: 72px;
+    display: grid;
+    place-items: center;
+    background: var(--soft);
+    border-radius: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .cart-tag {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--brand);
+  }
+  .cart-name { display: block; font-size: 18px; font-weight: 700; margin: 2px 0; }
+  .cart-api { font-size: 14px; color: var(--brand); text-decoration: underline; }
+  .cart-remove {
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .cart-remove:hover { border-color: var(--ink); }
+  .cart-empty a { color: var(--brand); text-decoration: underline; }
+  .cart-actions { max-width: 560px; }
+  .cart-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 14px 28px;
+    background: var(--brand);
+    color: #fff;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+</style>
