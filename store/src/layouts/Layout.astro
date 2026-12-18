@@ -107,5 +107,9 @@ const { title = "theLLMStore" } = Astro.props;
       <p>theLLMStore.com · Bloomington, Indiana</p>
       <a href="/ppllm-studio.html">Research</a>
     </footer>
+    <script>
+      import { updateCount } from "../scripts/cart.js";
+      updateCount();
+    </script>
   </body>
 </html>

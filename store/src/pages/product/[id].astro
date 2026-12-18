@@ -1,0 +1,104 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import products from "../../data/products.json";
+
+export function getStaticPaths() {
+  return products.map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const isLLM = item.type === "llm";
+---
+<Layout title={`${item.name} | theLLMStore`}>
+  <a href={isLLM ? "/shop" : "/services"} class="back">
+    Back to {isLLM ? "Shop LLMs" : "Services"}
+  </a>
+
+  <div class="product">
+    <div class="thumb">{item.provider}</div>
+
+    <div class="info">
+      <span class="tag">{item.source}</span>
+      <h1>{item.name}</h1>
+      <p class="provider">by {item.provider}</p>
+      <p class="summary">{item.summary}</p>
+
+      <button class="add" data-id={item.id}>Add to cart</button>
+
+      {item.apiUrl && (
+        <p class="api">
+          Get access from the provider:
+          <a href={item.apiUrl} target="_blank" rel="noopener">official API docs</a>
+        </p>
+      )}
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { addToCart, getCart } from "../../scripts/cart.js";
+
+  const button = document.querySelector(".add");
+  const id = button.dataset.id;
+
+  function markAdded() {
+    button.textContent = "Added to cart";
+    button.disabled = true;
+  }
+
+  if (getCart().includes(id)) markAdded();
+  button.addEventListener("click", () => {
+    addToCart(id);
+    markAdded();
+  });
+</script>
+
+<style>
+  .back { display: inline-block; margin-bottom: 24px; color: var(--muted); font-size: 14px; }
+  .product {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .thumb {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    background: var(--soft);
+    border-radius: 6px;
+    color: var(--muted);
+    font-weight: 800;
+    font-size: 28px;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--brand);
+  }
+  .provider { color: var(--muted); margin: 0 0 16px; }
+  .summary { font-size: 17px; line-height: 1.6; }
+  .add {
+    margin-top: 12px;
+    padding: 14px 28px;
+    background: var(--brand);
+    color: #fff;
+    border: 0;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .add:disabled { background: var(--ink); cursor: default; }
+  .api { margin-top: 20px; font-size: 14px; color: var(--muted); }
+  .api a { color: var(--brand); text-decoration: underline; }
+
+  @media (max-width: 700px) {
+    .product { grid-template-columns: 1fr; gap: 24px; }
+  }
+</style>
