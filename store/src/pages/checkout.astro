@@ -1,0 +1,114 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Checkout | theLLMStore">
+  <h1>Checkout</h1>
+
+  <p id="co-empty" class="co-note" hidden>
+    Your cart is empty. <a href="/shop">Browse LLMs</a> or <a href="/services">see our services</a>.
+  </p>
+
+  <div id="co-content" hidden>
+    <section id="co-models-section">
+      <h2>Your models</h2>
+      <p class="co-note">You get access to models directly from each provider. Use these links to sign up, get an API key or download the model.</p>
+      <div id="co-models"></div>
+    </section>
+
+    <section id="co-services-section">
+      <h2>Your services</h2>
+      <p class="co-note">Our engineers can build your solution with the models you chose.</p>
+      <div id="co-services"></div>
+    </section>
+
+    <section>
+      <h2>What happens next</h2>
+      <ol class="co-steps">
+        <li><strong>Get model access.</strong> Use the links above to set up accounts or downloads with each provider.</li>
+        <li><strong>Request a quote.</strong> Tell us what you want to build, and we'll price the services you chose.</li>
+        <li><strong>Meet your engineer.</strong> We match you with an engineer to plan and build your AI solution.</li>
+      </ol>
+      <div class="co-actions">
+        <a href="/quote" class="co-btn">Request a quote</a>
+        <button id="co-print" class="co-btn co-btn-outline">Print or save as PDF</button>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  import products from "../data/products.json";
+  import { getCart } from "../scripts/cart.js";
+
+  const items = getCart()
+    .map((id) => products.find((p) => p.id === id))
+    .filter(Boolean);
+
+  const models = items.filter((p) => p.type === "llm");
+  const services = items.filter((p) => p.type === "service");
+
+  document.getElementById("co-empty").hidden = items.length > 0;
+  document.getElementById("co-content").hidden = items.length === 0;
+  document.getElementById("co-models-section").hidden = models.length === 0;
+  document.getElementById("co-services-section").hidden = services.length === 0;
+
+  document.getElementById("co-models").innerHTML = models
+    .map((m) => {
+      const linkText = m.source === "Open weights" ? "Model page and downloads" : "Get API access";
+      return `
+        <div class="co-row">
+          <div>
+            <strong>${m.name}</strong> <span class="co-muted">by ${m.provider}</span>
+            <div class="co-muted">${m.source} · ${m.license || ""}</div>
+          </div>
+          <a href="${m.apiUrl}" target="_blank" rel="noopener" class="co-link">${linkText}</a>
+        </div>`;
+    })
+    .join("");
+
+  document.getElementById("co-services").innerHTML = services
+    .map((s) => `
+        <div class="co-row">
+          <div>
+            <strong>${s.name}</strong>
+            <div class="co-muted">${s.summary}</div>
+          </div>
+        </div>`)
+    .join("");
+
+  document.getElementById("co-print").addEventListener("click", () => window.print());
+</script>
+
+<style is:global>
+  #co-content section { margin-top: 40px; }
+  #co-content h2 { font-size: 22px; margin: 0 0 8px; }
+  .co-note { color: var(--muted); }
+  .co-note a { color: var(--brand); text-decoration: underline; }
+  .co-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .co-muted { color: var(--muted); font-size: 14px; }
+  .co-link { color: var(--brand); font-weight: 700; white-space: nowrap; }
+  .co-steps { padding-left: 20px; line-height: 1.7; max-width: 640px; }
+  .co-actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+  .co-btn {
+    padding: 14px 24px;
+    border-radius: 4px;
+    font: inherit;
+    font-weight: 700;
+    background: var(--brand);
+    color: #fff;
+    border: 2px solid var(--brand);
+    cursor: pointer;
+  }
+  .co-btn-outline { background: #fff; color: var(--brand); }
+
+  @media print {
+    .site-header, .site-nav, .site-footer, .co-actions { display: none; }
+  }
+</style>
