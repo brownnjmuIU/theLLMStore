@@ -7,8 +7,8 @@ const featuredLLMs = products.filter((p) => p.type === "llm").slice(0, 3);
 const services = products.filter((p) => p.type === "service");
 
 const categories = [
-  { label: "Closed source LLMs", note: "OpenAI, Anthropic, Google and more", href: "/shop" },
-  { label: "Open weight LLMs", note: "Models you can run on your own servers", href: "/shop" },
+  { label: "Closed source LLMs", note: "OpenAI, Anthropic, Google and more", href: "/shop?source=closed" },
+  { label: "Open weight LLMs", note: "Models you can run on your own servers", href: "/shop?source=open" },
   { label: "Forward deployed engineering", note: "An engineer on your team", href: "/product/fde" },
   { label: "Knowledge harnesses", note: "Keep an LLM focused on your task", href: "/product/knowledge-harness" },
 ];
