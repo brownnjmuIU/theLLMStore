@@ -132,14 +132,214 @@
     "apiUrl": "https://docs.mistral.ai/getting-started/models/models_overview/",
     "checked": "December 2026"
   },
+    {
+    "id": "muse",
+    "type": "llm",
+    "name": "Muse",
+    "provider": "Meta",
+    "source": "Closed source",
+    "summary": "Meta's newest model family, available through the Meta Model API.",
+    "description": [
+      "Muse is the model family from Meta Superintelligence Labs and the successor to Llama. The main Muse models are available through Meta's developer platform as a hosted API.",
+      "Meta also releases open versions of Muse, which are listed separately in this store for teams that want to run models themselves."
+    ],
+    "bestFor": ["General assistants", "Agents", "Coding"],
+    "versions": ["Muse Spark 1.3", "Muse Ember 1.1"],
+    "license": "Commercial API",
+    "logo": "",
+    "website": "https://dev.meta.ai/",
+    "apiUrl": "https://dev.meta.ai/",
+    "checked": "December 2026"
+  },
+  {
+    "id": "muse-open",
+    "type": "llm",
+    "name": "Muse open models",
+    "provider": "Meta",
+    "source": "Open weights",
+    "summary": "Open versions of Meta's Muse models, from a small on-device model to a full-size one.",
+    "description": [
+      "Muse Glimmer is a 30B model built to run on a company's own hardware, released under the permissive Apache 2.0 license. Muse Spark Open is a much larger open version of Muse Spark.",
+      "The two use different licenses. Glimmer allows almost any commercial use, while Spark Open uses Meta's own Muse Model License, which adds conditions for large hosted services, so check it before building a product on it."
+    ],
+    "bestFor": ["Running models in-house", "Local agents", "Fine-tuning"],
+    "versions": ["Muse Glimmer (30B)", "Muse Spark Open"],
+    "license": "Apache 2.0 (Glimmer); Muse Model License (Spark Open)",
+    "logo": "",
+    "website": "https://research.meta.ai/",
+    "apiUrl": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model",
+    "checked": "December 2026"
+  },
   {
     "id": "llama",
     "type": "llm",
-    "name": "Llama models",
+    "name": "Llama",
     "provider": "Meta",
     "source": "Open weights",
-    "summary": "Placeholder: open models you can run on your own servers.",
-    "apiUrl": "https://www.llama.com"
+    "summary": "Meta's earlier open model family, still widely used and downloadable.",
+    "description": [
+      "Llama was Meta's open model family from 2023 to 2025 and is still one of the most widely deployed open models. Llama 4 added mixture-of-experts models with very long context windows.",
+      "Many existing tools and tutorials are built around Llama, which makes it an easy starting point for teams running models on their own servers."
+    ],
+    "bestFor": ["Running models in-house", "Fine-tuning", "Broad tool support"],
+    "versions": ["Llama 4 Scout", "Llama 4 Maverick"],
+    "license": "Llama Community License (commercial use with conditions)",
+    "logo": "",
+    "website": "https://huggingface.co/meta-llama",
+    "apiUrl": "https://huggingface.co/meta-llama",
+    "checked": "December 2026"
+  },
+  {
+    "id": "gemma",
+    "type": "llm",
+    "name": "Gemma",
+    "provider": "Google",
+    "source": "Open weights",
+    "summary": "Google's lightweight open models, built from the same research as Gemini.",
+    "description": [
+      "Gemma is Google's family of open models, built from the technology behind Gemini. Gemma 4 comes in four sizes, from small models that fit on phones and laptops to a 31B model for servers.",
+      "Gemma 4 uses the Apache 2.0 license, so companies can run, modify and sell products built on it."
+    ],
+    "bestFor": ["On-device AI", "Running models in-house", "Low cost"],
+    "versions": ["Gemma 4 E2B", "Gemma 4 E4B", "Gemma 4 26B MoE", "Gemma 4 31B"],
+    "license": "Apache 2.0",
+    "logo": "/logos/google.svg",
+    "website": "https://deepmind.google/models/gemma/",
+    "apiUrl": "https://deepmind.google/models/gemma/",
+    "checked": "December 2026"
+  },
+  {
+    "id": "mistral-open",
+    "type": "llm",
+    "name": "Mistral open models",
+    "provider": "Mistral AI",
+    "source": "Open weights",
+    "summary": "Mistral AI's open-weight models for fast, low-cost reasoning and coding.",
+    "description": [
+      "Mistral AI releases open-weight models alongside its commercial ones. Mistral 5 Nano is a compact model for high-volume, low-latency work, and Mistral 5 Flash balances capability, speed and cost for agents and coding.",
+      "Licenses differ between Mistral models, so check each model's own page before using it in a product."
+    ],
+    "bestFor": ["Agents", "Coding", "European providers"],
+    "versions": ["Mistral 5 Nano", "Mistral 5 Flash"],
+    "license": "See each model's page",
+    "logo": "/logos/mistral.svg",
+    "website": "https://mistral.ai",
+    "apiUrl": "https://docs.mistral.ai/getting-started/models/models_overview/",
+    "checked": "December 2026"
+  },
+  {
+    "id": "deepseek",
+    "type": "llm",
+    "name": "DeepSeek",
+    "provider": "DeepSeek",
+    "source": "Open weights",
+    "summary": "Large open models under the permissive MIT license, also available as a low-cost API.",
+    "description": [
+      "DeepSeek releases very large open models with 1M-token context windows. The V4 models use a mixture-of-experts design, so only a fraction of the model runs for each word, which keeps costs down.",
+      "The weights use the MIT license, one of the most permissive available. DeepSeek also offers the models through its own API."
+    ],
+    "bestFor": ["Reasoning", "Coding", "Low-cost API"],
+    "versions": ["DeepSeek-V4-Pro", "DeepSeek-V4-Flash", "DeepSeek-V4.1-Flash-1214"],
+    "license": "MIT",
+    "logo": "",
+    "website": "https://www.deepseek.com",
+    "apiUrl": "https://api-docs.deepseek.com/",
+    "checked": "December 2026"
+  },
+  {
+    "id": "qwen",
+    "type": "llm",
+    "name": "Qwen",
+    "provider": "Alibaba",
+    "source": "Open weights",
+    "summary": "Alibaba's open models, from small multimodal models to very large ones.",
+    "description": [
+      "Qwen is Alibaba's model family. Its open models read text, images and video, and the smaller ones can run on a single desktop GPU.",
+      "Most Qwen open models use Apache 2.0, but the largest ones use a custom license, and the flagship Qwen4-Max is API only."
+    ],
+    "bestFor": ["Multilingual work", "Running models in-house", "Multimodal tasks"],
+    "versions": ["Qwen4-35B-A3B", "Qwen3.8-27B"],
+    "license": "Apache 2.0 (listed models); custom license for the largest models",
+    "logo": "",
+    "website": "https://huggingface.co/Qwen",
+    "apiUrl": "https://huggingface.co/Qwen",
+    "checked": "December 2026"
+  },
+  {
+    "id": "kimi",
+    "type": "llm",
+    "name": "Kimi",
+    "provider": "Moonshot AI",
+    "source": "Open weights",
+    "summary": "Moonshot AI's very large open models for coding, research and long tasks.",
+    "description": [
+      "Kimi is Moonshot AI's model family. Kimi K3 and K3.1 Pro are among the largest open models available, with image understanding and 1M-token context windows, built for long coding and research tasks.",
+      "The weights come with Moonshot's own licenses. Internal use is broadly allowed, but large hosted services above revenue thresholds need a separate agreement, so check the license first."
+    ],
+    "bestFor": ["Long coding tasks", "Research", "Knowledge work"],
+    "versions": ["Kimi K3.1 Pro", "Kimi K3"],
+    "license": "Kimi K3 and K3.1-Pro licenses (conditions above revenue thresholds)",
+    "logo": "",
+    "website": "https://www.moonshot.ai",
+    "apiUrl": "https://platform.kimi.ai/",
+    "checked": "December 2026"
+  },
+  {
+    "id": "phi",
+    "type": "llm",
+    "name": "Phi",
+    "provider": "Microsoft",
+    "source": "Open weights",
+    "summary": "Microsoft's small, efficient open models for low-cost and on-device use.",
+    "description": [
+      "Phi is Microsoft's family of small language models. They aim for strong results at a small size, so they run cheaply and can fit on modest hardware.",
+      "Phi models use the MIT license, so companies can use and modify them freely."
+    ],
+    "bestFor": ["On-device AI", "Low cost", "Simple tasks at scale"],
+    "versions": ["Phi-4 family"],
+    "license": "MIT",
+    "logo": "",
+    "website": "https://huggingface.co/microsoft",
+    "apiUrl": "https://huggingface.co/microsoft",
+    "checked": "December 2026"
+  },
+  {
+    "id": "granite",
+    "type": "llm",
+    "name": "Granite",
+    "provider": "IBM",
+    "source": "Open weights",
+    "summary": "IBM's open models for business use, designed for efficient serving.",
+    "description": [
+      "Granite is IBM's open model family, designed for business use. The Granite 4.0 models include small and hybrid designs that keep serving costs low, which suits retrieval assistants and tool use.",
+      "Granite uses the Apache 2.0 license and is also available through IBM watsonx."
+    ],
+    "bestFor": ["Enterprise assistants", "Retrieval (RAG)", "Low cost"],
+    "versions": ["Granite 4.0 family"],
+    "license": "Apache 2.0",
+    "logo": "",
+    "website": "https://developer.ibm.com/components/granite-models/",
+    "apiUrl": "https://developer.ibm.com/components/granite-models/",
+    "checked": "December 2026"
+  },
+  {
+    "id": "nemotron",
+    "type": "llm",
+    "name": "Nemotron",
+    "provider": "NVIDIA",
+    "source": "Open weights",
+    "summary": "NVIDIA's open models for efficient agents, from small to very large.",
+    "description": [
+      "Nemotron is NVIDIA's open model family, built for efficient agentic AI with long context windows. Sizes range from small models that run only a few billion parameters at a time to a 550B model.",
+      "Licenses vary by model, either the NVIDIA Open Model License or OpenMDW, both of which allow commercial use. NVIDIA has announced Nemotron 4 for early 2027."
+    ],
+    "bestFor": ["Agents", "NVIDIA hardware", "Multimodal tasks"],
+    "versions": ["Nemotron 3 Ultra", "Nemotron 3.5 Super VL", "Nemotron 3.5 Lightning", "Nemotron 3 Nano Omni", "Nemotron 3.5 Decision"],
+    "license": "NVIDIA Open Model License or OpenMDW 1.1 (varies by model)",
+    "logo": "",
+    "website": "https://developer.nvidia.com/topics/ai/nemotron",
+    "apiUrl": "https://developer.nvidia.com/topics/ai/nemotron",
+    "checked": "December 2026"
   },
   {
     "id": "fde",

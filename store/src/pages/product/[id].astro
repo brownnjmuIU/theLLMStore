@@ -60,7 +60,7 @@ const isLLM = item.type === "llm";
       {item.apiUrl && (
         <p class="api">
           Get access from the provider:{" "}
-          <a href={item.apiUrl} target="_blank" rel="noopener">official API docs</a>
+          <a href={item.apiUrl} target="_blank" rel="noopener">{item.source === "Open weights" ? "model page and downloads" : "official API docs"}</a>
         </p>
       )}
 
