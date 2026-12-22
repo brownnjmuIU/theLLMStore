@@ -6,7 +6,17 @@
     "provider": "OpenAI",
     "source": "Closed source",
     "summary": "Placeholder: general purpose models for chat, writing and coding.",
-    "apiUrl": "https://platform.openai.com/docs"
+    "description": [
+      "Placeholder paragraph one. The real write-up goes here.",
+      "Placeholder paragraph two."
+    ],
+    "bestFor": ["Chat assistants", "Writing", "Coding"],
+    "versions": [],
+    "license": "Commercial API",
+    "logo":  "/logos/openai.svg",
+    "website": "https://openai.com",
+    "apiUrl": "https://platform.openai.com/docs",
+    "checked": "December 2026"
   },
   {
     "id": "claude",

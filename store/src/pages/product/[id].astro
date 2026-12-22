@@ -18,7 +18,9 @@ const isLLM = item.type === "llm";
   </a>
 
   <div class="product">
-    <div class="thumb">{item.provider}</div>
+    <div class="thumb">
+      {item.logo ? <img src={item.logo} alt={`${item.provider} logo`} /> : item.provider}
+    </div>
 
     <div class="info">
       <span class="tag">{item.source}</span>
@@ -26,13 +28,44 @@ const isLLM = item.type === "llm";
       <p class="provider">by {item.provider}</p>
       <p class="summary">{item.summary}</p>
 
+      {item.description && item.description.map((para) => <p>{para}</p>)}
+
+      {item.bestFor && (
+        <div class="facts">
+          <h2>Best for</h2>
+          <ul class="chips">
+            {item.bestFor.map((use) => <li>{use}</li>)}
+          </ul>
+        </div>
+      )}
+
+      {item.versions && item.versions.length > 0 && (
+        <div class="facts">
+          <h2>Current versions</h2>
+          <ul>
+            {item.versions.map((v) => <li>{v}</li>)}
+          </ul>
+        </div>
+      )}
+
+      {item.license && (
+        <div class="facts">
+          <h2>License</h2>
+          <p>{item.license}</p>
+        </div>
+      )}
+
       <button class="add" data-id={item.id}>Add to cart</button>
 
       {item.apiUrl && (
         <p class="api">
-          Get access from the provider:
+          Get access from the provider:{" "}
           <a href={item.apiUrl} target="_blank" rel="noopener">official API docs</a>
         </p>
+      )}
+
+      {item.checked && (
+        <p class="checked">Information checked {item.checked}. Details change often, so confirm on the provider's site.</p>
       )}
     </div>
   </div>
@@ -74,6 +107,7 @@ const isLLM = item.type === "llm";
     font-weight: 800;
     font-size: 28px;
   }
+  .thumb img { max-width: 45%; max-height: 45%; object-fit: contain; }
   .tag {
     font-size: 12px;
     font-weight: 700;
@@ -96,6 +130,18 @@ const isLLM = item.type === "llm";
   }
   .add:disabled { background: var(--ink); cursor: default; }
   .api { margin-top: 20px; font-size: 14px; color: var(--muted); }
+  .facts { margin-top: 24px; }
+  .facts h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .facts ul { margin: 0; padding-left: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0 !important; }
+  .chips li { padding: 6px 12px; background: var(--soft); border-radius: 999px; font-size: 14px; }
+  .checked { margin-top: 24px; font-size: 13px; color: var(--muted); }
   .api a { color: var(--brand); text-decoration: underline; }
 
   @media (max-width: 700px) {
