@@ -2,7 +2,9 @@
 const { item } = Astro.props;
 ---
 <a href={`/product/${item.id}`} class="card">
-  <div class="thumb">{item.provider}</div>
+  <div class="thumb">
+    {item.logo ? <img src={item.logo} alt={`${item.provider} logo`} /> : item.provider}
+  </div>
   <div class="body">
     <span class="tag">{item.source}</span>
     <h3>{item.name}</h3>
@@ -31,6 +33,7 @@ const { item } = Astro.props;
     font-weight: 800;
     font-size: 20px;
   }
+  .thumb img { width: 50%; height: 60%; object-fit: contain; }
   .body { padding: 16px; }
   .tag {
     font-size: 12px;

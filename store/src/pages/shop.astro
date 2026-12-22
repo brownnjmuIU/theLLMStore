@@ -7,7 +7,7 @@ const llms = products.filter((p) => p.type === "llm");
 ---
 <Layout title="Shop LLMs | theLLMStore">
   <h1>Shop LLMs</h1>
-  <p>Sample catalog. The full model list arrives next week.</p>
+  <p>Compare closed and open models from every major provider, then add the ones that fit your work.</p>
 
   <div class="grid">
     {llms.map((item) => <ProductCard item={item} />)}

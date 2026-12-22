@@ -2,30 +2,135 @@
   {
     "id": "gpt",
     "type": "llm",
-    "name": "GPT models",
+    "name": "GPT",
     "provider": "OpenAI",
     "source": "Closed source",
-    "summary": "Placeholder: general purpose models for chat, writing and coding.",
+    "summary": "OpenAI's family of general models for reasoning, coding and everyday business work.",
     "description": [
-      "Placeholder paragraph one. The real write-up goes here.",
-      "Placeholder paragraph two."
+      "GPT is OpenAI's main model family, available through the OpenAI API. The lineup runs from a flagship model for complex reasoning and coding down to smaller, cheaper models for high-volume tasks, so teams can match cost to the job.",
+      "All current models accept text and images. Organizations use them for assistants, document analysis, coding tools and automated workflows."
     ],
-    "bestFor": ["Chat assistants", "Writing", "Coding"],
-    "versions": [],
+    "bestFor": ["Complex reasoning", "Coding", "Business assistants"],
+    "versions": ["GPT-6.3 Astra (flagship)", "GPT-6.2 Sol", "GPT-6.1 Terra", "GPT-6 Luna"],
     "license": "Commercial API",
-    "logo":  "/logos/openai.svg",
+    "logo": "/logos/openai.svg",
     "website": "https://openai.com",
-    "apiUrl": "https://platform.openai.com/docs",
+    "apiUrl": "https://developers.openai.com/api/docs/models",
     "checked": "December 2026"
   },
   {
     "id": "claude",
     "type": "llm",
-    "name": "Claude models",
+    "name": "Claude",
     "provider": "Anthropic",
     "source": "Closed source",
-    "summary": "Placeholder: models for analysis, long documents and coding.",
-    "apiUrl": "https://docs.claude.com"
+    "summary": "Anthropic's models for agentic work, coding and long documents.",
+    "description": [
+      "Claude is Anthropic's model family. The current lineup ranges from models built for demanding, long-running reasoning and coding work to a fast, low-cost model for classification and extraction.",
+      "Every current Claude model can read up to 1M tokens at once, which suits contracts, research papers and large codebases."
+    ],
+    "bestFor": ["Agentic coding", "Long documents", "Knowledge work"],
+    "versions": ["Claude Fable 5.2", "Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Haiku 5.5"],
+    "license": "Commercial API",
+    "logo": "/logos/anthropic.svg",
+    "website": "https://www.anthropic.com",
+    "apiUrl": "https://platform.claude.com/docs/en/models/overview",
+    "checked": "December 2026"
+  },
+  {
+    "id": "gemini",
+    "type": "llm",
+    "name": "Gemini",
+    "provider": "Google",
+    "source": "Closed source",
+    "summary": "Google's multimodal models, from a flagship reasoner to fast, low-cost Flash models.",
+    "description": [
+      "Gemini is Google's model family, available through the Gemini API. The flagship handles complex reasoning with a very large context window, while the Flash models focus on speed for agents and software engineering.",
+      "Google also offers Gemini models for live voice agents and text to speech, which helps teams building customer-facing voice tools."
+    ],
+    "bestFor": ["Multimodal tasks", "Agents", "Voice applications"],
+    "versions": ["Gemini 4 Argon (flagship)", "Gemini 3.8 Flash", "Gemini 3.6 Flash", "Gemini 3.5 Flash-Lite"],
+    "license": "Commercial API",
+    "logo": "/logos/google.svg",
+    "website": "https://ai.google.dev",
+    "apiUrl": "https://ai.google.dev/gemini-api/docs/models",
+    "checked": "December 2026"
+  },
+  {
+    "id": "grok",
+    "type": "llm",
+    "name": "Grok",
+    "provider": "xAI",
+    "source": "Closed source",
+    "summary": "xAI's flagship model for coding, tool use and general work.",
+    "description": [
+      "Grok is xAI's model family. The current flagship is built for coding and general use, with strong tool calling and adjustable reasoning, and it can read up to 500k tokens.",
+      "xAI also offers image and video generation and a voice API, so Grok can be part of a wider media or voice project."
+    ],
+    "bestFor": ["Coding", "Tool use", "General assistants"],
+    "versions": ["grok-4.7"],
+    "license": "Commercial API",
+    "logo": "/logos/xai.svg",
+    "website": "https://x.ai",
+    "apiUrl": "https://docs.grok.com/developers/models",
+    "checked": "December 2026"
+  },
+  {
+    "id": "command",
+    "type": "llm",
+    "name": "Command",
+    "provider": "Cohere",
+    "source": "Closed source",
+    "summary": "Cohere's enterprise models for search, retrieval, agents and translation.",
+    "description": [
+      "Command is Cohere's model family, designed with businesses in mind. The models focus on retrieval augmented generation, tool use and multilingual work, which makes them a good fit for company search and internal assistants.",
+      "The lineup includes specialized versions for reasoning, image understanding and translation, plus a small, fast model for lighter workloads."
+    ],
+    "bestFor": ["Enterprise search", "Retrieval (RAG)", "Multilingual work"],
+    "versions": ["Command A+", "Command A", "Command A Reasoning", "Command A Vision", "Command R7B"],
+    "license": "Commercial API",
+    "logo": "/logos/cohere.svg",
+    "website": "https://cohere.com",
+    "apiUrl": "https://docs.cohere.com/docs/models",
+    "checked": "December 2026"
+  },
+  {
+    "id": "nova",
+    "type": "llm",
+    "name": "Nova",
+    "provider": "Amazon",
+    "source": "Closed source",
+    "summary": "Amazon's models on AWS Bedrock, for teams already building on AWS.",
+    "description": [
+      "Nova is Amazon's model family, available through Amazon Bedrock. The current text model reads text, images and video with a 1M-token context window, and it can be fine-tuned on AWS.",
+      "For organizations already on AWS, Nova keeps data and billing in the same place as the rest of their infrastructure. Amazon also offers a Nova speech model for real-time voice conversations."
+    ],
+    "bestFor": ["AWS-based projects", "Document and video understanding", "Voice applications"],
+    "versions": ["Nova 2 Lite", "Nova 2 Sonic (speech)"],
+    "license": "Commercial API (Amazon Bedrock)",
+    "logo": "/logos/amazon.svg",
+    "website": "https://aws.amazon.com/bedrock/",
+    "apiUrl": "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html",
+    "checked": "December 2026"
+  },
+  {
+    "id": "mistral-large",
+    "type": "llm",
+    "name": "Mistral Large",
+    "provider": "Mistral AI",
+    "source": "Commercial API",
+    "summary": "Mistral AI's strongest models, aimed at agentic coding and security work.",
+    "description": [
+      "Mistral AI is a European AI company. Mistral Large is its most capable model, focused on agentic coding and cybersecurity, and Mistral Small offers instruction following, reasoning and coding in one smaller model.",
+      "Mistral also releases open-weight models, which are listed separately in this store."
+    ],
+    "bestFor": ["Agentic coding", "Cybersecurity", "European providers"],
+    "versions": ["Mistral Large 4", "Mistral Small 4"],
+    "license": "Commercial API (see each model's page for license details)",
+    "logo": "/logos/mistral.svg",
+    "website": "https://mistral.ai",
+    "apiUrl": "https://docs.mistral.ai/getting-started/models/models_overview/",
+    "checked": "December 2026"
   },
   {
     "id": "llama",
