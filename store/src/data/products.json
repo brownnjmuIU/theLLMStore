@@ -258,8 +258,8 @@
       "Most Qwen open models use Apache 2.0, but the largest ones use a custom license, and the flagship Qwen4-Max is API only."
     ],
     "bestFor": ["Multilingual work", "Running models in-house", "Multimodal tasks"],
-    "versions": ["Qwen4-35B-A3B", "Qwen3.8-27B"],
-    "license": "Apache 2.0 (listed models); custom license for the largest models",
+    "versions": ["Qwen4-35B-A3B", "Qwen3.8-Flash-Next", "Qwen3.8-27B"],
+    "license": "Apache 2.0 for Qwen4-35B-A3B and Qwen3.8-27B; check each model card for others",
     "logo": "",
     "website": "https://huggingface.co/Qwen",
     "apiUrl": "https://huggingface.co/Qwen",
@@ -296,11 +296,11 @@
       "Phi models use the MIT license, so companies can use and modify them freely."
     ],
     "bestFor": ["On-device AI", "Low cost", "Simple tasks at scale"],
-    "versions": ["Phi-4 family"],
+    "versions": ["Phi-4-Reasoning-Vision-15B", "Phi-4-mini", "Phi-4-multimodal", "Phi-4"],
     "license": "MIT",
     "logo": "",
     "website": "https://huggingface.co/microsoft",
-    "apiUrl": "https://huggingface.co/microsoft",
+    "apiUrl": "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B",
     "checked": "December 2026"
   },
   {
@@ -311,11 +311,11 @@
     "source": "Open weights",
     "summary": "IBM's open models for business use, designed for efficient serving.",
     "description": [
-      "Granite is IBM's open model family, designed for business use. The Granite 4.0 models include small and hybrid designs that keep serving costs low, which suits retrieval assistants and tool use.",
+      "Granite is IBM's open model family, designed for business use. The newest, Granite 4.2, is a set of reasoning models in three sizes that handle long documents, coding and assistant work in many languages.",
       "Granite uses the Apache 2.0 license and is also available through IBM watsonx."
     ],
     "bestFor": ["Enterprise assistants", "Retrieval (RAG)", "Low cost"],
-    "versions": ["Granite 4.0 family"],
+    "versions": ["Granite 4.2 3B", "Granite 4.2 8B", "Granite 4.2 30B"],
     "license": "Apache 2.0",
     "logo": "",
     "website": "https://developer.ibm.com/components/granite-models/",
