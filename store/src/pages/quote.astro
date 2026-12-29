@@ -22,12 +22,10 @@ import Layout from "../layouts/Layout.astro";
 </Layout>
 <script>
   import products from "../data/products.json";
-  import { getCart } from "../scripts/cart.js";
+  import { getCartItems } from "../scripts/cart.js";
 
-  const names = getCart()
-    .map((id) => products.find((p) => p.id === id))
-    .filter(Boolean)
-    .map((p) => `<li>${p.name} <span>(${p.provider})</span></li>`);
+  const names = getCartItems(products)
+    .map((p) => `<li>${p.name} <span>(${p.tier ? `${p.tier} level` : p.provider})</span></li>`);
 
   if (names.length) document.getElementById("quote-items").innerHTML = names.join("");
 </script>

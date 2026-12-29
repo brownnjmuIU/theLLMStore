@@ -18,16 +18,14 @@ import Layout from "../layouts/Layout.astro";
 
 <script>
   import products from "../data/products.json";
-  import { getCart, removeFromCart } from "../scripts/cart.js";
+  import { getCartItems, removeFromCart } from "../scripts/cart.js";
 
   const list = document.getElementById("cart-items");
   const empty = document.getElementById("cart-empty");
   const actions = document.getElementById("cart-actions");
 
   function render() {
-    const items = getCart()
-      .map((id) => products.find((p) => p.id === id))
-      .filter(Boolean);
+    const items = getCartItems(products);
 
     empty.hidden = items.length > 0;
     actions.hidden = items.length === 0;
@@ -41,6 +39,7 @@ import Layout from "../layouts/Layout.astro";
         <div class="cart-info">
           <span class="cart-tag">${item.source}</span>
           <a href="/product/${item.id}" class="cart-name">${item.name}</a>
+          ${item.tier ? `<span class="cart-tier">Level: ${item.tier}</span>` : ""}
           ${item.apiUrl ? `<a href="${item.apiUrl}" target="_blank" rel="noopener" class="cart-api">Get API access</a>` : ""}
         </div>
         <button class="cart-remove" data-id="${item.id}">Remove</button>
@@ -109,4 +108,5 @@ import Layout from "../layouts/Layout.astro";
     border-radius: 4px;
     font-weight: 700;
   }
+  .cart-tier { display: block; font-size: 14px; color: var(--muted); }
 </style>

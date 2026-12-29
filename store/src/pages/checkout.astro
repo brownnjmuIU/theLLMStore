@@ -38,12 +38,9 @@ import Layout from "../layouts/Layout.astro";
 
 <script>
   import products from "../data/products.json";
-  import { getCart } from "../scripts/cart.js";
+  import { getCartItems } from "../scripts/cart.js";
 
-  const items = getCart()
-    .map((id) => products.find((p) => p.id === id))
-    .filter(Boolean);
-
+  const items = getCartItems(products);
   const models = items.filter((p) => p.type === "llm");
   const services = items.filter((p) => p.type === "service");
 
@@ -70,7 +67,7 @@ import Layout from "../layouts/Layout.astro";
     .map((s) => `
         <div class="co-row">
           <div>
-            <strong>${s.name}</strong>
+            <strong>${s.name}</strong>${s.tier ? ` <span class="co-muted">· ${s.tier} level</span>` : ""}
             <div class="co-muted">${s.summary}</div>
           </div>
         </div>`)
