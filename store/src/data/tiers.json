@@ -1,0 +1,17 @@
+{
+  "Forward deployed engineering": [
+    { "name": "Starter", "detail": "A proof of concept on a sample of your data, to test whether the idea works before you commit." },
+    { "name": "Standard", "detail": "A working tool built alongside your team and connected to your real data and systems." },
+    { "name": "Full", "detail": "A production rollout with testing, documentation, staff training and support after launch." }
+  ],
+  "Knowledge harness": [
+    { "name": "Starter", "detail": "Rules for one task, written from your existing documents, policies and expert know-how." },
+    { "name": "Standard", "detail": "A tested harness connected to your AI tool and checked against real examples from your work." },
+    { "name": "Full", "detail": "Harnesses for several tasks, with ongoing testing and updates as your rules change." }
+  ],
+  "Consulting": [
+    { "name": "Starter", "detail": "One working session and a short written summary of recommendations." },
+    { "name": "Standard", "detail": "A focused engagement with interviews, analysis and a written plan." },
+    { "name": "Full", "detail": "Hands-on guidance from planning through rollout." }
+  ]
+}

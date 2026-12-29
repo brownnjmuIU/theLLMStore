@@ -342,27 +342,198 @@
     "checked": "December 2026"
   },
   {
-    "id": "fde",
+    "id": "fde-ai-pilot",
     "type": "service",
-    "name": "Forward deployed engineering",
+    "category": "Forward deployed engineering",
+    "name": "AI pilot or prototype",
     "provider": "theLLMStore",
-    "source": "Service",
-    "summary": "Placeholder: an engineer works with your team to build your AI tool."
+    "source": "Forward deployed engineering",
+    "summary": "Test an AI idea on your own data before investing in a full build.",
+    "description": [
+      "An engineer works with your team to turn one AI idea into a working prototype, using the models you chose and a sample of your real data.",
+      "You see what works, what it costs to run and what a full version would need, so the decision to build is based on evidence."
+    ],
+    "bestFor": ["New AI ideas", "Proving value", "Choosing a model"],
+    "deliverables": ["Working prototype", "Results on your data", "Recommendation for next steps"]
   },
   {
-    "id": "knowledge-harness",
+    "id": "fde-rag-assistant",
     "type": "service",
-    "name": "Knowledge harness",
+    "category": "Forward deployed engineering",
+    "name": "Document Q&A assistant",
     "provider": "theLLMStore",
-    "source": "Service",
-    "summary": "Placeholder: rules that keep an LLM focused on your specialized task."
+    "source": "Forward deployed engineering",
+    "summary": "An assistant that answers questions from your own documents, with sources.",
+    "description": [
+      "We build an assistant that searches your documents, policies or research and answers questions with citations, so people can check every answer. This approach is called retrieval augmented generation (RAG).",
+      "It can run with a hosted model or fully on your own machines when documents are private."
+    ],
+    "bestFor": ["Internal knowledge", "Policies and manuals", "Research libraries"],
+    "deliverables": ["Assistant connected to your documents", "Answers with source citations", "Setup guide for your team"]
   },
   {
-    "id": "ai-consulting",
+    "id": "fde-agents",
     "type": "service",
-    "name": "AI consulting",
+    "category": "Forward deployed engineering",
+    "name": "AI agents and workflow automation",
     "provider": "theLLMStore",
-    "source": "Service",
-    "summary": "Placeholder: help choosing models and planning your AI project."
+    "source": "Forward deployed engineering",
+    "summary": "AI agents that handle repetitive, multi-step work across your tools.",
+    "description": [
+      "We design agents that can read, decide and act across your existing tools, such as drafting replies, filling forms, triaging requests or preparing reports.",
+      "Each agent is built with clear limits and human review at the steps that matter."
+    ],
+    "bestFor": ["Repetitive tasks", "Multi-step processes", "Team productivity"],
+    "deliverables": ["Working agent or workflow", "Approval steps where needed", "Documentation"]
+  },
+  {
+    "id": "fde-data-pipelines",
+    "type": "service",
+    "category": "Forward deployed engineering",
+    "name": "Data pipelines and ETL",
+    "provider": "theLLMStore",
+    "source": "Forward deployed engineering",
+    "summary": "Clean, reliable data flows that AI tools and dashboards can depend on.",
+    "description": [
+      "AI is only as good as the data behind it. We build pipelines that collect, clean and load your data into a warehouse such as Snowflake, on a schedule you can trust.",
+      "Good pipelines make every later AI project faster and cheaper."
+    ],
+    "bestFor": ["Messy data", "Data warehouses", "Preparing for AI"],
+    "deliverables": ["Automated data pipeline", "Cleaned, documented data", "Monitoring for failures"]
+  },
+  {
+    "id": "fde-mlops",
+    "type": "service",
+    "category": "Forward deployed engineering",
+    "name": "ML model deployment (MLOps)",
+    "provider": "theLLMStore",
+    "source": "Forward deployed engineering",
+    "summary": "Move a model from a notebook into reliable production use.",
+    "description": [
+      "We deploy your machine learning models on cloud platforms such as Google Cloud, with scheduled retraining so they stay accurate as your data changes.",
+      "Your team gets a model that runs reliably, not one that only works on a laptop."
+    ],
+    "bestFor": ["Models stuck in notebooks", "Retraining", "Cloud deployment"],
+    "deliverables": ["Deployed model", "Retraining pipeline", "Handover documentation"]
+  },
+  {
+    "id": "fde-dashboards",
+    "type": "service",
+    "category": "Forward deployed engineering",
+    "name": "Analytics dashboards",
+    "provider": "theLLMStore",
+    "source": "Forward deployed engineering",
+    "summary": "Dashboards that turn your data into clear, everyday decisions.",
+    "description": [
+      "We build dashboards in tools such as Tableau or Power BI that show the numbers your team actually uses, updated automatically.",
+      "Dashboards can also track how your AI tools perform once they are live."
+    ],
+    "bestFor": ["Reporting", "Leadership updates", "Tracking AI results"],
+    "deliverables": ["Live dashboard", "Data connections", "Short training session"]
+  },
+  {
+    "id": "harness-custom",
+    "type": "service",
+    "category": "Knowledge harness",
+    "name": "Custom knowledge harness",
+    "provider": "theLLMStore",
+    "source": "Knowledge harness",
+    "summary": "Rules that turn a general LLM into a specialist for one of your tasks.",
+    "description": [
+      "A knowledge harness is a set of rules built from your expertise that places clear boundaries around what an LLM does. It keeps the model focused on one specialized task and on doing it your way.",
+      "This is our niche. Consulting firms deliver advice, and we deliver the knowledge itself, built into your AI tools."
+    ],
+    "bestFor": ["Specialized tasks", "Expert knowledge", "Consistent answers"],
+    "deliverables": ["Written rule set for your task", "Harness connected to your model", "Examples of expected behavior"]
+  },
+  {
+    "id": "harness-guardrails",
+    "type": "service",
+    "category": "Knowledge harness",
+    "name": "Guardrails and approved sources",
+    "provider": "theLLMStore",
+    "source": "Knowledge harness",
+    "summary": "Keep your AI tool to approved sources and away from topics it should not touch.",
+    "description": [
+      "We set rules for what your AI tool may use and say: which documents count as approved sources, which topics it must decline and when it must hand off to a person.",
+      "Guardrails make AI safer to put in front of customers, students or staff."
+    ],
+    "bestFor": ["Customer-facing AI", "Regulated work", "Brand safety"],
+    "deliverables": ["Approved source rules", "Decline and handoff rules", "Test results"]
+  },
+  {
+    "id": "harness-evaluation",
+    "type": "service",
+    "category": "Knowledge harness",
+    "name": "Testing and evaluation harness",
+    "provider": "theLLMStore",
+    "source": "Knowledge harness",
+    "summary": "Check that your AI tool gives correct answers, before and after launch.",
+    "description": [
+      "We build a set of test questions with known good answers, then measure how your AI tool performs on them. You can rerun the tests whenever you change the model or the rules.",
+      "This turns 'it seems to work' into results you can show your leadership."
+    ],
+    "bestFor": ["Quality checks", "Comparing models", "Before launch"],
+    "deliverables": ["Test question set", "Scoring report", "Repeatable test process"]
+  },
+  {
+    "id": "consult-readiness",
+    "type": "service",
+    "category": "Consulting",
+    "name": "AI readiness assessment",
+    "provider": "theLLMStore",
+    "source": "Consulting",
+    "summary": "Find out where AI can help your organization and what you need first.",
+    "description": [
+      "We review your processes, data and goals, then identify the AI projects most likely to pay off and what has to be in place before you start.",
+      "You get a short, practical plan instead of a long report."
+    ],
+    "bestFor": ["Getting started", "Prioritizing projects", "Leadership planning"],
+    "deliverables": ["List of AI opportunities", "Data and readiness review", "Recommended first project"]
+  },
+  {
+    "id": "consult-model-selection",
+    "type": "service",
+    "category": "Consulting",
+    "name": "Model selection",
+    "provider": "theLLMStore",
+    "source": "Consulting",
+    "summary": "Choose the right LLM for your task, budget and privacy needs.",
+    "description": [
+      "With so many models available, we help you compare closed and open options against your actual task, costs, licenses and data rules.",
+      "We can test a short list of models on your own examples so the choice is based on results."
+    ],
+    "bestFor": ["Comparing models", "Cost control", "License questions"],
+    "deliverables": ["Shortlist of models", "Side by side comparison", "Recommendation"]
+  },
+  {
+    "id": "consult-private-ai",
+    "type": "service",
+    "category": "Consulting",
+    "name": "Private and local AI setup",
+    "provider": "theLLMStore",
+    "source": "Consulting",
+    "summary": "Run AI on your own machines so sensitive data never leaves your organization.",
+    "description": [
+      "For organizations with private data, we set up open models that run on your own computers or servers, so documents are processed without being sent to a cloud provider.",
+      "This builds on our research on privacy-first AI tools."
+    ],
+    "bestFor": ["Sensitive data", "Compliance", "Offline use"],
+    "deliverables": ["Local model setup", "Privacy review", "Staff guide"]
+  },
+  {
+    "id": "consult-ai-literacy",
+    "type": "service",
+    "category": "Consulting",
+    "name": "AI literacy workshop",
+    "provider": "theLLMStore",
+    "source": "Consulting",
+    "summary": "Hands-on training so your staff use AI tools well and safely.",
+    "description": [
+      "An interactive workshop that teaches your team how LLMs work, where they make mistakes, how to write good prompts and how to protect private data.",
+      "Built on our research on AI literacy and responsible data sharing."
+    ],
+    "bestFor": ["Staff training", "Safe AI use", "New AI rollouts"],
+    "deliverables": ["Live workshop", "Practice exercises", "Take-home guide"]
   }
 ]
