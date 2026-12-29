@@ -20,14 +20,20 @@ const tiers = item.category ? tierData[item.category] : null;
   </a>
 
   <div class="product">
-    <div class="thumb">
-      {item.logo ? <img src={item.logo} alt={`${item.provider} logo`} /> : item.provider}
-    </div>
+    {item.type === "service" ? (
+      <div class={`thumb thumb-${item.category.split(" ")[0].toLowerCase()}`}>
+        {item.category}
+      </div>
+    ) : (
+      <div class="thumb">
+        {item.logo ? <img src={item.logo} alt={`${item.provider} logo`} /> : item.provider}
+      </div>
+    )}
 
     <div class="info">
       <span class="tag">{item.source}</span>
       <h1>{item.name}</h1>
-      <p class="provider">by {item.provider}</p>
+      {item.type !== "service" && <p class="provider">by {item.provider}</p>}
       <p class="summary">{item.summary}</p>
 
       {item.description && item.description.map((para) => <p>{para}</p>)}
@@ -213,6 +219,10 @@ const tiers = item.category ? tierData[item.category] : null;
   .tier strong { display: block; }
   .tier-detail { font-size: 14px; color: var(--muted); }
   .price-note { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+  .thumb-forward { background: #e8eeff; color: var(--brand); }
+  .thumb-knowledge { background: #111418; color: #fff; }
+  .thumb-consulting { background: #eef3ec; color: #2f5d3a; }
+  [class*="thumb-"] { padding: 0 32px; text-align: center; }
 
   @media (max-width: 700px) {
     .product { grid-template-columns: 1fr; gap: 24px; }

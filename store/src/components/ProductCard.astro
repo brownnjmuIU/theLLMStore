@@ -2,13 +2,19 @@
 const { item } = Astro.props;
 ---
 <a href={`/product/${item.id}`} class="card">
-  <div class="thumb">
-    {item.logo ? <img src={item.logo} alt={`${item.provider} logo`} /> : item.provider}
-  </div>
+  {item.type === "service" ? (
+    <div class={`thumb thumb-${item.category.split(" ")[0].toLowerCase()}`}>
+      {item.category}
+    </div>
+  ) : (
+    <div class="thumb">
+      {item.logo ? <img src={item.logo} alt={`${item.provider} logo`} /> : item.provider}
+    </div>
+  )}
   <div class="body">
     <span class="tag">{item.source}</span>
     <h3>{item.name}</h3>
-    <p class="provider">{item.provider}</p>
+    {item.type !== "service" && <p class="provider">{item.provider}</p>}
     <p class="summary">{item.summary}</p>
     <span class="more">View details</span>
   </div>
@@ -34,6 +40,10 @@ const { item } = Astro.props;
     font-size: 20px;
   }
   .thumb img { width: 50%; height: 60%; object-fit: contain; }
+  .thumb-forward { background: #e8eeff; color: var(--brand); }
+  .thumb-knowledge { background: #111418; color: #fff; }
+  .thumb-consulting { background: #eef3ec; color: #2f5d3a; }
+  [class*="thumb-"] { font-size: 18px; padding: 0 24px; text-align: center; }
   .body { padding: 16px; }
   .tag {
     font-size: 12px;
